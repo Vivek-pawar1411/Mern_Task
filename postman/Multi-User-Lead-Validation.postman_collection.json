@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Multi-User Lead Validation",
+    "_postman_id": "c8b7b4da-1234-4f73-b001-1234567890ab",
+    "description": "API tests for Lead Validation System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Signup",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/signup", "host": ["{{baseUrl}}"], "path": ["api", "auth", "signup"] }
+      }
+    },
+    {
+      "name": "Verify Email",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{\n  \"token\": \"<token-from-email>\",\n  \"email\": \"alice@example.com\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/verify-email", "host": ["{{baseUrl}}"], "path": ["api", "auth", "verify-email"] }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "Create Source",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }],
+        "body": { "mode": "raw", "raw": "{\n  \"sourceName\": \"Website\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/sources", "host": ["{{baseUrl}}"], "path": ["api", "sources"] }
+      }
+    },
+    {
+      "name": "List Sources",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }],
+        "url": { "raw": "{{baseUrl}}/api/sources", "host": ["{{baseUrl}}"], "path": ["api", "sources"] }
+      }
+    },
+    {
+      "name": "List Leads",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}", "type": "text" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/leads?sourceId={{sourceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "leads"],
+          "query": [{ "key": "sourceId", "value": "{{sourceId}}" }]
+        }
+      }
+    },
+    {
+      "name": "Public Validate Lead",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "x-api-key", "value": "{{apiKey}}", "type": "text" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceId\": \"{{sourceId}}\",\n  \"email\": \"lead@example.com\",\n  \"phone\": \"+15551234567\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/public/validate-lead", "host": ["{{baseUrl}}"], "path": ["api", "public", "validate-lead"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "sourceId", "value": "" },
+    { "key": "apiKey", "value": "" }
+  ]
+}
